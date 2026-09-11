@@ -1,0 +1,45 @@
+{
+  "name": "@yourfam/yf-wip",
+  "version": "0.1.0",
+  "description": "WIP git commit from file counts — no AI. Bare yf-wip is add -A then commit. --staged commits the index only.",
+  "type": "module",
+  "bin": {
+    "yf-wip": "bin/yf-wip.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "yf-wip": "node ./bin/yf-wip.js"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "wip",
+    "cli"
+  ],
+  "author": {
+    "name": "YourFam",
+    "email": "kamal@yourfam.co",
+    "url": "https://github.com/YourFam"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YourFam/yf-wip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YourFam/yf-wip/issues"
+  },
+  "homepage": "https://github.com/YourFam/yf-wip#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}

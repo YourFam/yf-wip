@@ -1,0 +1,43 @@
+{
+  "name": "yf-wip",
+  "version": "0.1.0",
+  "description": "Unscoped alias of @yourfam/yf-wip — WIP git commit from file counts",
+  "type": "module",
+  "bin": {
+    "yf-wip": "bin/yf-wip.js"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "git",
+    "commit",
+    "wip",
+    "cli"
+  ],
+  "author": {
+    "name": "YourFam",
+    "email": "kamal@yourfam.co",
+    "url": "https://github.com/YourFam"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YourFam/yf-wip.git",
+    "directory": "alias"
+  },
+  "bugs": {
+    "url": "https://github.com/YourFam/yf-wip/issues"
+  },
+  "homepage": "https://github.com/YourFam/yf-wip#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@yourfam/yf-wip": "0.1.0"
+  }
+}
