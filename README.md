@@ -1,6 +1,6 @@
 # yf-wip
 
-WIP git commit from file counts — no AI. Bare `yf-wip` is `add -A` then commit. `--staged` commits the index only. Node 20+.
+WIP git commit from file counts — no AI. Bare `yf-wip` is `add -A` then commit (same as `--all` / `-a`). `--staged` commits the index only. Node 20+.
 
 The message is counts and paths grouped by extension. It is not `yf-commit` (no LLM, no conventional-commits). Does **not** run your test suite. No GitHub token.
 
@@ -59,9 +59,9 @@ If npm rejected unscoped `yf-wip` at publish time, the alias is `yf-git-wip` ins
 
 ## Main uses
 
-Exactly one mode per run. Bare `yf-wip` is **commit all**. `--staged` is **index only**.
+Exactly one mode per run. Bare `yf-wip` is **commit all** (same as `--all` / `-a`). `--staged` is **index only**.
 
-### `yf-wip`
+### `yf-wip` / `yf-wip --all`
 
 `git add -A`, then commit the index with a count-only WIP message.
 
@@ -69,7 +69,10 @@ Use this when you want every change in the work tree (tracked, untracked, deleti
 
 ```bash
 npx yf-wip
+npx yf-wip --all
 ```
+
+`-a` is the same as `--all`. Empty argv still means `--all`.
 
 Subject looks like `🚧 3 files · +1 new · ~2 mod`. Body lists Modified, then New, then Deleted, grouped by extension.
 

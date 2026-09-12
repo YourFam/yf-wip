@@ -180,10 +180,32 @@ test("--help / --version do not call git", () => {
   assert.match(ver.out, /0\.1\.0/);
 });
 
+test("--all and -a are the same as bare (add -A then commit)", () => {
+  for (const flag of ["--all", "-a"]) {
+    const dir = makeRepo();
+    try {
+      writeRel(dir, "note.md", "hello\n");
+      const r = runCli([flag], dir);
+      assert.equal(r.code, 0, `${flag}: ${r.err}`);
+      assert.match(lastCommitSubject(dir), /^🚧 1 file/);
+      const add = r.gitCalls.find((a) => a.includes("add"));
+      assert.deepEqual(add, ["-c", "core.autocrlf=false", "add", "-A"]);
+    } finally {
+      destroy(dir);
+    }
+  }
+});
+
 test("unknown flag → exit 1, no git", () => {
-  const r = runCli(["--all"], "/no-such-repo", { git: noGit() });
+  const r = runCli(["--message"], "/no-such-repo", { git: noGit() });
   assert.equal(r.code, 1);
-  assert.match(r.err, /Unknown flag: --all/);
+  assert.match(r.err, /Unknown flag: --message/);
+});
+
+test("--all with --staged → exit 1, no git", () => {
+  const r = runCli(["--all", "--staged"], "/no-such-repo", { git: noGit() });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /Use either --all or --staged, not both/);
 });
 
 test("core.autocrlf=false on add and commit (fake git)", () => {

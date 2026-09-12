@@ -1,7 +1,7 @@
 {
   "name": "@yourfam/yf-wip",
   "version": "0.1.0",
-  "description": "WIP git commit from file counts — no AI. Bare yf-wip is add -A then commit. --staged commits the index only.",
+  "description": "WIP git commit from file counts — no AI. Bare yf-wip is add -A then commit (same as --all). --staged commits the index only.",
   "type": "module",
   "bin": {
     "yf-wip": "bin/yf-wip.js"

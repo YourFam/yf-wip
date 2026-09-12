@@ -18,6 +18,7 @@ export function parseArgs(argv) {
   let version = false;
   let printAlias = false;
   let staged = false;
+  let all = false;
 
   for (const a of args) {
     if (a === "--help" || a === "-h") {
@@ -28,11 +29,17 @@ export function parseArgs(argv) {
       printAlias = true;
     } else if (a === "--staged" || a === "-s") {
       staged = true;
+    } else if (a === "--all" || a === "-a") {
+      all = true;
     } else if (a.startsWith("-")) {
       throw new CliError(`Unknown flag: ${a}\nSee yf-wip --help`);
     } else {
       throw new CliError(`Unknown argument: ${a}\nSee yf-wip --help`);
     }
+  }
+
+  if (staged && all) {
+    throw new CliError(`Use either --all or --staged, not both.\nSee yf-wip --help`);
   }
 
   return {
@@ -48,13 +55,14 @@ export function helpText() {
 
 Usage:
   yf-wip                 git add -A, then WIP-commit the index
+  yf-wip --all           same as bare yf-wip
   yf-wip --staged        WIP-commit the current index only (no git add)
   yf-wip --print-alias   Print git ca / git cs alias lines (does not write gitconfig)
   yf-wip --help
   yf-wip --version
 
 Modes (exactly one per run):
-  (none)                 All: add -A then commit
+  (none), --all, -a      All: add -A then commit
   --staged, -s           Staged only (do not git add)
 
 Standard:
@@ -62,7 +70,7 @@ Standard:
   --help, -h             Usage (no git)
   --version, -V          Version (no git)
 
-Bare yf-wip is commit-all. There is no --all flag. Unknown flags
+Bare yf-wip is commit-all (same as --all / -a). Unknown flags
 abort before git.
 
 Does not run your test suite. No GitHub token. No LLM. Node 20+.`;

@@ -23,11 +23,23 @@ test("bare argv is all mode", () => {
   assert.equal(a.printAlias, false);
 });
 
+test("--all and -a are all mode", () => {
+  for (const flag of ["--all", "-a"]) {
+    const a = parseArgs(sh(flag));
+    assert.equal(a.mode, "all", flag);
+  }
+});
+
 test("--staged and -s are staged mode", () => {
   for (const flag of ["--staged", "-s"]) {
     const a = parseArgs(sh(flag));
     assert.equal(a.mode, "staged", flag);
   }
+});
+
+test("--all and --staged together abort", () => {
+  throwsMessage(() => parseArgs(sh("--all", "--staged")), /Use either --all or --staged, not both/);
+  throwsMessage(() => parseArgs(sh("-a", "-s")), /Use either --all or --staged, not both/);
 });
 
 test("help and version", () => {
@@ -47,7 +59,6 @@ test("--print-alias", () => {
 });
 
 test("unknown flag", () => {
-  throwsMessage(() => parseArgs(sh("--all")), /Unknown flag: --all/);
   throwsMessage(() => parseArgs(sh("--message")), /Unknown flag: --message/);
   throwsMessage(() => parseArgs(sh("--dry-run")), /Unknown flag: --dry-run/);
 });
@@ -59,8 +70,10 @@ test("unknown positional", () => {
 test("help text names the command and modes", () => {
   const t = helpText();
   assert.match(t, /^yf-wip /);
+  assert.match(t, /--all/);
   assert.match(t, /--staged/);
   assert.match(t, /--print-alias/);
+  assert.doesNotMatch(t, /There is no --all flag/);
   assert.doesNotMatch(t, /git-scripts/);
   assert.doesNotMatch(t, /Friend one-liners/);
 });
