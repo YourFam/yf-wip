@@ -25,7 +25,7 @@ const srcDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
 test("not a git repo → exit 1, no commit", () => {
   const dir = mkdtempSync(join(tmpdir(), "yf-wip-nogit-"));
   try {
-    const r = runCli([], dir);
+    const r = runCli(["--all"], dir);
     assert.equal(r.code, 1);
     assert.match(r.err, /Not a git work tree\. Run this from a git repository\./);
     assert.ok(r.error instanceof CliError);
@@ -37,7 +37,7 @@ test("not a git repo → exit 1, no commit", () => {
 test("clean tree, all mode → Nothing to commit, exit 1", () => {
   const dir = makeRepo();
   try {
-    const r = runCli([], dir);
+    const r = runCli(["--all"], dir);
     assert.equal(r.code, 1);
     assert.match(r.err, /Warning: Nothing to commit\./);
     assert.equal(lastCommitSubject(dir), "initial");
@@ -50,7 +50,7 @@ test("dirty unstaged file, all mode → add -A, commit, subject 🚧 1 file", ()
   const dir = makeRepo();
   try {
     writeRel(dir, "note.md", "hello\n");
-    const r = runCli([], dir);
+    const r = runCli(["--all"], dir);
     assert.equal(r.code, 0, r.err);
     const subject = lastCommitSubject(dir);
     assert.match(subject, /^🚧 1 file/);
@@ -148,7 +148,7 @@ test("jpeg and jpg share one group; .gitignore is dotfile", () => {
     writeRel(dir, "a.jpg", "j");
     writeRel(dir, "b.jpeg", "j");
     writeRel(dir, ".gitignore", "node_modules\n");
-    const r = runCli([], dir);
+    const r = runCli(["--all"], dir);
     assert.equal(r.code, 0, r.err);
     const msg = lastCommitMessage(dir);
     assert.match(msg, /JPEG \(\.jpg\/\.jpeg\) — 2/);
@@ -165,7 +165,7 @@ test("--print-alias prints alias.ca and alias.cs, no git, no gitconfig write", (
   assert.equal(r.code, 0);
   assert.match(r.out, /alias\.ca/);
   assert.match(r.out, /alias\.cs/);
-  assert.match(r.out, /npx --yes @yourfam\/yf-wip/);
+  assert.match(r.out, /npx --yes @yourfam\/yf-wip --all/);
   assert.match(r.out, /--staged/);
   assert.doesNotMatch(r.out, /git-scripts/);
   assert.equal(r.gitCalls.length, 0);
@@ -180,7 +180,14 @@ test("--help / --version do not call git", () => {
   assert.match(ver.out, /0\.1\.0/);
 });
 
-test("--all and -a are the same as bare (add -A then commit)", () => {
+test("bare argv → exit 1, no git", () => {
+  const r = runCli([], "/no-such-repo", { git: noGit() });
+  assert.equal(r.code, 1);
+  assert.match(r.err, /Missing mode: use --all or --staged/);
+  assert.equal(r.gitCalls.length, 0);
+});
+
+test("--all and -a add -A then commit", () => {
   for (const flag of ["--all", "-a"]) {
     const dir = makeRepo();
     try {
@@ -234,7 +241,7 @@ test("core.autocrlf=false on add and commit (fake git)", () => {
     }
     return opts.allowFail ? { status: 0, stdout: "", stderr: "" } : "";
   };
-  const r = runCli([], "/repo", { git: gitFn });
+  const r = runCli(["--all"], "/repo", { git: gitFn });
   assert.equal(r.code, 0, r.err);
   const add = calls.find((a) => a.includes("add"));
   const commit = calls.find((a) => a.includes("commit"));
@@ -286,7 +293,7 @@ test("filters CRLF 'will be replaced by' from git stderr", () => {
     }
     return opts.allowFail ? { status: 0, stdout: "", stderr: "" } : "";
   };
-  const r = runCli([], "/repo", { git: gitFn });
+  const r = runCli(["--all"], "/repo", { git: gitFn });
   assert.equal(r.code, 0);
   assert.doesNotMatch(r.err, /will be replaced by/);
   assert.match(r.err, /other error/);

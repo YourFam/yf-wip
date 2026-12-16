@@ -42,6 +42,10 @@ export function parseArgs(argv) {
     throw new CliError(`Use either --all or --staged, not both.\nSee yf-wip --help`);
   }
 
+  if (!help && !version && !printAlias && !staged && !all) {
+    throw new CliError(`Missing mode: use --all or --staged.\nSee yf-wip --help`);
+  }
+
   return {
     help,
     version,
@@ -54,15 +58,14 @@ export function helpText() {
   return `yf-wip — WIP git commit from file counts (no AI)
 
 Usage:
-  yf-wip                 git add -A, then WIP-commit the index
-  yf-wip --all           same as bare yf-wip
+  yf-wip --all           git add -A, then WIP-commit the index
   yf-wip --staged        WIP-commit the current index only (no git add)
   yf-wip --print-alias   Print git ca / git cs alias lines (does not write gitconfig)
   yf-wip --help
   yf-wip --version
 
 Modes (exactly one per run):
-  (none), --all, -a      All: add -A then commit
+  --all, -a              All: add -A then commit
   --staged, -s           Staged only (do not git add)
 
 Standard:
@@ -70,13 +73,12 @@ Standard:
   --help, -h             Usage (no git)
   --version, -V          Version (no git)
 
-Bare yf-wip is commit-all (same as --all / -a). Unknown flags
-abort before git.
+yf-wip with no arguments fails. Unknown flags abort before git.
 
 Does not run your test suite. No GitHub token. No LLM. Node 20+.`;
 }
 
 export function printAliasText() {
-  return `git config --global alias.ca "!npx --yes @yourfam/yf-wip"
+  return `git config --global alias.ca "!npx --yes @yourfam/yf-wip --all"
 git config --global alias.cs "!npx --yes @yourfam/yf-wip --staged"`;
 }

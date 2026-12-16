@@ -1,6 +1,6 @@
 # yf-wip
 
-WIP git commit from file counts — no AI. Bare `yf-wip` is `add -A` then commit (same as `--all` / `-a`). `--staged` commits the index only. Node 20+.
+WIP git commit from file counts — no AI. `--all` / `-a` is `add -A` then commit. `--staged` commits the index only. Bare `yf-wip` fails. Node 20+.
 
 The message is counts and paths grouped by extension. It is not `yf-commit` (no LLM, no conventional-commits). Does **not** run your test suite. No GitHub token.
 
@@ -20,7 +20,7 @@ npm install -g @yourfam/yf-wip
 Then from any git repo:
 
 ```bash
-yf-wip
+yf-wip --all
 ```
 
 The command is `yf-wip`.
@@ -43,7 +43,7 @@ For `yf-wip` as a daily command, use **-g**. Use **-D** only if this one repo sh
 With **-D**, the binary lives in that repo’s `node_modules/.bin/`. Your shell PATH does not include that, so **plain `yf-wip` will not work**. From that repo:
 
 ```bash
-npx yf-wip
+npx yf-wip --all
 ```
 
 No install (npm fetches the published package):
@@ -59,20 +59,19 @@ If npm rejected unscoped `yf-wip` at publish time, the alias is `yf-git-wip` ins
 
 ## Main uses
 
-Exactly one mode per run. Bare `yf-wip` is **commit all** (same as `--all` / `-a`). `--staged` is **index only**.
+Exactly one mode per run. `--all` / `-a` is **commit all**. `--staged` is **index only**. Bare `yf-wip` (no arguments) fails.
 
-### `yf-wip` / `yf-wip --all`
+### `yf-wip --all`
 
 `git add -A`, then commit the index with a count-only WIP message.
 
 Use this when you want every change in the work tree (tracked, untracked, deletions) in one WIP commit.
 
 ```bash
-npx yf-wip
 npx yf-wip --all
 ```
 
-`-a` is the same as `--all`. Empty argv still means `--all`.
+`-a` is the same as `--all`.
 
 Subject looks like `🚧 3 files · +1 new · ~2 mod`. Body lists Modified, then New, then Deleted, grouped by extension.
 
@@ -105,11 +104,11 @@ npx yf-wip --print-alias
 Example output (paste yourself if you want those aliases; this command does not install them):
 
 ```
-git config --global alias.ca "!npx --yes @yourfam/yf-wip"
+git config --global alias.ca "!npx --yes @yourfam/yf-wip --all"
 git config --global alias.cs "!npx --yes @yourfam/yf-wip --staged"
 ```
 
-Unknown flags abort with exit 1 and do not run git. There is no `--message`, `--amend`, or `--no-verify` in v1. Commit hooks still run.
+No arguments and unknown flags abort with exit 1 and do not run git. There is no `--message`, `--amend`, or `--no-verify` in v1. Commit hooks still run.
 
 ## Development
 

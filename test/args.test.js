@@ -15,12 +15,8 @@ function throwsMessage(fn, re) {
   });
 }
 
-test("bare argv is all mode", () => {
-  const a = parseArgs(sh());
-  assert.equal(a.mode, "all");
-  assert.equal(a.help, false);
-  assert.equal(a.version, false);
-  assert.equal(a.printAlias, false);
+test("bare argv fails", () => {
+  throwsMessage(() => parseArgs(sh()), /Missing mode: use --all or --staged/);
 });
 
 test("--all and -a are all mode", () => {
@@ -55,6 +51,7 @@ test("--print-alias", () => {
   assert.match(printAliasText(), /alias\.ca/);
   assert.match(printAliasText(), /alias\.cs/);
   assert.match(printAliasText(), /@yourfam\/yf-wip/);
+  assert.match(printAliasText(), /--all/);
   assert.match(printAliasText(), /--staged/);
 });
 
@@ -73,7 +70,7 @@ test("help text names the command and modes", () => {
   assert.match(t, /--all/);
   assert.match(t, /--staged/);
   assert.match(t, /--print-alias/);
-  assert.doesNotMatch(t, /There is no --all flag/);
+  assert.match(t, /no arguments fails/);
   assert.doesNotMatch(t, /git-scripts/);
   assert.doesNotMatch(t, /Friend one-liners/);
 });
